@@ -3,11 +3,10 @@ from chatterbox.tts import ChatterboxTTS
 
 model = ChatterboxTTS.from_pretrained(device="cpu")
 
-text = "Ezreal and Jinx teamed up with Ahri, Yasuo, and Teemo to take down the enemy's Nexus in an epic late-game pentakill."
+text = "Hello, my name is Ifham Ansari. This is a longer example of English voice generation using voice cloning. I hope everything sounds natural and clear."
 wav = model.generate(text)
-ta.save("test-1.wav", wav, model.sr)
+ta.save("test_english.wav", wav, model.sr)
 
-# If you want to synthesize with a different voice, specify the audio prompt
 AUDIO_PROMPT_PATH="Record (online-voice-recorder.com).mp3"
 wav = model.generate(text, audio_prompt_path=AUDIO_PROMPT_PATH)
-ta.save("test-2.wav", wav, model.sr)
+ta.save("test_clone.wav", wav, model.sr)
